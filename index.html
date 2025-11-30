@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Glow Atelier – Luxury Beauty & Hair Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Fancy font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #020617;
+      --panel: rgba(15, 23, 42, 0.92);
+      --panel-soft: rgba(15, 23, 42, 0.78);
+      --border-soft: rgba(148, 163, 184, 0.35);
+      --accent: #f97316;
+      --accent-soft: #fed7aa;
+      --accent-deep: #ea580c;
+      --muted: #9ca3af;
+      --text: #f9fafb;
+      --radius-xl: 20px;
+      --blur: 18px;
+      --shadow-soft: 0 24px 70px rgba(15, 23, 42, 0.8);
+      --shadow-card: 0 20px 40px rgba(15, 23, 42, 0.85);
+      --font-main: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background:
+        radial-gradient(circle at 0 0, rgba(248, 250, 252, 0.14), transparent 48%),
+        radial-gradient(circle at 100% 0, rgba(251, 146, 60, 0.18), transparent 52%),
+        radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.24), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 18px 52px;
+    }
+
+    /* HEADER */
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.9), rgba(2, 6, 23, 0.65));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      margin: -26px -18px 28px;
+      padding: 14px 24px 10px;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background:
+        conic-gradient(from 210deg, #f97316, #fb923c, #facc15, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #020617;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.5);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, #fb923c, #facc15);
+      transition: width 0.18s ease;
+    }
+
+    .nav a:hover {
+      color: var(--text);
+    }
+
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn-sm {
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.3);
+      padding: 8px 16px;
+      font-size: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-sm--accent {
+      border: none;
+      background: linear-gradient(135deg, #fb923c, #f97316, #facc15);
+      color: #020617;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(248, 181, 80, 0.35);
+    }
+
+    /* HERO */
+
+    .hero {
+      margin-top: 14px;
+      margin-bottom: 42px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      gap: 26px;
+    }
+
+    .hero-main {
+      position: relative;
+      border-radius: 28px;
+      padding: 26px 24px 26px;
+      background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.86));
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-main::before,
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .hero-main::before {
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.6), transparent 72%);
+      right: -80px;
+      top: -60px;
+    }
+
+    .hero-main::after {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.6), transparent 72%);
+      left: -60px;
+      bottom: -80px;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--accent-soft);
+      font-size: 11px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-pill span {
+      display: inline-flex;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: radial-gradient(circle, #22c55e, #16a34a);
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.18);
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #facc15, #fb923c, #f97316);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-lg {
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-lg--primary {
+      background: linear-gradient(135deg, #fb923c, #f97316, #facc15);
+      color: #020617;
+      box-shadow: 0 18px 40px rgba(248, 181, 80, 0.45);
+    }
+
+    .btn-lg--ghost {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--text);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-meta-badge {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 4px 12px;
+      color: var(--accent-soft);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-side {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-photo {
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 260px;
+      background: #020617;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+    }
+
+    .photo-tag {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-soft);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .photo-tag span {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-cards {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      backdrop-filter: blur(16px);
+      font-size: 12px;
+      box-shadow: 0 16px 35px rgba(2, 6, 23, 0.9);
+    }
+
+    .mini-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-main {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mini-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mini-rows {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .mini-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      padding: 3px 8px;
+      font-size: 10px;
+      color: var(--accent-soft);
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .rating span:first-child {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* STATS STRIP */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .stat-card {
+      border-radius: 999px;
+      padding: 9px 16px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-soft);
+    }
+
+    /* SECTION BASE */
+
+    .section {
+      margin-bottom: 40px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-soft);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* ABOUT SPLIT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+
+    .about-card {
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      background: var(--panel-soft);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .about-card h3 {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      color: var(--accent-soft);
+    }
+
+    .steps {
+      margin-top: 8px;
+      padding-left: 16px;
+      font-size: 13px;
+    }
+
+    .steps li + li {
+      margin-top: 4px;
+    }
+
+    /* SERVICES GRID */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      border-radius: var(--radius-xl);
+      padding: 16px 16px 18px;
+      background: var(--panel);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      box-shadow: var(--shadow-card);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .service-tag {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .service-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .service-desc {
+      color: var(--muted);
+    }
+
+    .service-meta {
+      margin-top: auto;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .service-price {
+      color: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* GALLERY */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: 190px 170px;
+      gap: 14px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      background: #020617;
+      box-shadow: var(--shadow-card);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 11px;
+      color: var(--accent-soft);
+    }
+
+    .gallery-item:nth-child(3) {
+      grid-column: span 2;
+    }
+
+    /* PRICING */
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .price-card {
+      border-radius: var(--radius-xl);
+      padding: 16px 18px 18px;
+      background: var(--panel);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      box-shadow: var(--shadow-card);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-badge {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .price-name {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .price-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent-soft);
+    }
+
+    .price-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .price-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .price-list li {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .price-list li + li {
+      margin-top: 4px;
+    }
+
+    .price-list span {
+      color: #4ade80;
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .price-cta {
+      margin-top: auto;
+    }
+
+    .price-cta button {
+      width: 100%;
+      border-radius: 999px;
+      padding: 8px 0;
+      font-size: 12px;
+      cursor: pointer;
+      border: none;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--accent-soft);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .price-card--accent {
+      background: radial-gradient(circle at top left, rgba(250, 204, 21, 0.07), rgba(15, 23, 42, 0.95));
+      border-color: rgba(252, 211, 77, 0.9);
+    }
+
+    .price-card--accent .price-cta button {
+      background: linear-gradient(135deg, #fb923c, #f97316, #facc15);
+      color: #020617;
+      border: none;
+      box-shadow: 0 12px 30px rgba(248, 181, 80, 0.45);
+    }
+
+    /* TESTIMONIALS */
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    .quote-card {
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      font-size: 13px;
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-card::before {
+      content: "“";
+      position: absolute;
+      right: 18px;
+      top: -14px;
+      font-size: 70px;
+      color: rgba(148, 163, 184, 0.15);
+    }
+
+    .quote-text {
+      margin-bottom: 10px;
+    }
+
+    .quote-author {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .quote-role {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      margin-top: 4px;
+    }
+
+    .rating-stars {
+      color: #fbbf24;
+      letter-spacing: 1px;
+      font-size: 13px;
+    }
+
+    .mini-quotes {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mini-quote {
+      border-radius: 16px;
+      padding: 10px 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    /* CTA / BOOKING */
+
+    .cta {
+      margin-top: 34px;
+      border-radius: 26px;
+      padding: 18px 18px 20px;
+      background: linear-gradient(110deg, #fb923c, #f97316, #facc15);
+      color: #020617;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      box-shadow: 0 18px 50px rgba(248, 181, 80, 0.65);
+    }
+
+    .cta h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cta p {
+      font-size: 13px;
+      max-width: 430px;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-btn,
+    .cta-btn-outline {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      border: none;
+    }
+
+    .cta-btn {
+      background: #020617;
+      color: #f9fafb;
+    }
+
+    .cta-btn-outline {
+      background: rgba(2, 6, 23, 0.05);
+      color: #020617;
+      border: 1px solid rgba(2, 6, 23, 0.4);
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 28px;
+      font-size: 11px;
+      color: rgba(148, 163, 184, 0.9);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-main {
+        order: 2;
+      }
+
+      .hero-side {
+        order: 1;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 140px;
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        display: none;
+      }
+
+      .page {
+        padding: 24px 16px 44px;
+      }
+
+      .topbar {
+        padding-inline: 16px;
+      }
+
+      .hero-main {
+        padding-inline: 18px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 180px 140px 160px;
+      }
+
+      .gallery-item:nth-child(3) {
+        grid-column: auto;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cta {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">
+        <div class="logo-mark">GA</div>
+        <div class="logo-text">
+          <div class="logo-title">Glow Atelier</div>
+          <div class="logo-sub">Luxury Beauty & Hair Studio</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#looks">Signature looks</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-sm">Salon menu</button>
+        <button class="btn-sm btn-sm--accent">Book now</button>
+      </div>
+    </div>
+  </div>
+
+    <div class="page">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-main">
+          <div class="hero-pill">
+            <span></span>
+            SAME-WEEK APPOINTMENTS · TEXTURE-INCLUSIVE
+          </div>
+          <div class="hero-eyebrow">BEAUTY AT HEART</div>
+          <h1 class="hero-title">
+            Braids, color & scalp care
+            <span>that actually last.</span>
+          </h1>
+          <p class="hero-text">
+            Glow Atelier is a private studio for braids, locs and color that
+            put scalp health first. We design looks that photograph beautifully
+            on day one – and still feel comfortable on day ten.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-lg btn-lg--primary">Book a new set</button>
+            <button class="btn-lg btn-lg--ghost">See full service list</button>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-badge">Located in the city centre · 3 mins from metro</div>
+            <div>Open Tue – Sun · 10:00 – 20:00</div>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="hero-photo">
+            <!-- Өз фотоңды осында қой -->
+            <img src="https://images.pexels.com/photos/3738344/pexels-photo-3738344.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Stylist at work" />
+            <div class="photo-tag">
+              <span></span>
+              Chair 2 · Braid set in progress
+            </div>
+          </div>
+
+          <div class="hero-cards">
+            <div class="mini-card">
+              <div class="mini-label">TODAY'S AVAILABILITY</div>
+              <div class="mini-main">2 slots left this week</div>
+              <p class="mini-sub">
+                Evening appointments go first. Secure your time in advance.
+              </p>
+              <div class="mini-rows">
+                <div class="mini-pill">Thu · 17:00</div>
+                <div class="mini-pill">Sat · 11:30</div>
+              </div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-label">STUDIO RATING</div>
+              <div class="rating">
+                <span>4.9</span>
+                <span class="rating-stars">★★★★★</span>
+                <span>· 120+ visits</span>
+              </div>
+              <p class="mini-sub">
+                “Best braids I've had in years – neat, light and zero tension.”
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- STATS -->
+      <section class="stats">
+        <div class="stat-card">
+          <div>
+            <div class="stat-value">280+</div>
+            <div>completed sets this year</div>
+          </div>
+          <div>From protective styles to color refreshes.</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-value">92%</div>
+            <div>clients rebook within 8 weeks</div>
+          </div>
+          <div>We track what keeps styles lasting longer.</div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <div class="stat-value">3</div>
+            <div>texture-focused stylists</div>
+          </div>
+          <div>Specialising in curls, coils and waves.</div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">ABOUT THE STUDIO</div>
+            <h2 class="section-title">A calm corner built around your hair health</h2>
+          </div>
+          <p class="section-sub">
+            We believe protective styles should feel as good as they look. Every
+            visit starts with a consultation and scalp check, not just a picture
+            from Pinterest.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-card">
+            <h3>We design styles that match your real routine</h3>
+            <p>
+              Whether you need a two-week vacation style or a long-term set,
+              we plan for how you actually move, work and sleep. That means
+              tension-free parting, balanced weight and smart maintenance tips
+              you can follow at home.
+            </p>
+            <div class="chips">
+              <div class="chip">1:1 private chair</div>
+              <div class="chip">Scalp-friendly techniques</div>
+              <div class="chip">Silk press safe</div>
+              <div class="chip">Custom length & density</div>
+            </div>
+          </article>
+
+          <article class="about-card">
+            <h3>Your visit, step by step</h3>
+            <ol class="steps">
+              <li>Share your hair history and reference photos.</li>
+              <li>We confirm timing, price range and prep instructions.</li>
+              <li>Enjoy a calm session with music, snacks and phone stand.</li>
+              <li>Leave with a finished style and written aftercare plan.</li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">SERVICES</div>
+            <h2 class="section-title">What we can do for your hair</h2>
+          </div>
+          <p class="section-sub">
+            Choose a single service or build a full look. All prices include
+            consultation and basic scalp prep.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-tag">Protective styles</div>
+            <div class="service-title">Knotless & box braids</div>
+            <p class="service-desc">
+              Neat, lightweight braids customised for your face shape and
+              lifestyle. Perfect for travel, busy seasons and low-maintenance
+              weeks.
+            </p>
+            <div class="service-meta">
+              <span class="service-price">From $220</span>
+              <span>3–7 hours · 6–8 weeks wear</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-tag">Loc care</div>
+            <div class="service-title">Starter & maintenance locs</div>
+            <p class="service-desc">
+              From first coils to established locs, we focus on clean parts,
+              consistent sizing and product build-up control.
+            </p>
+            <div class="service-meta">
+              <span class="service-price">From $140</span>
+              <span>2–4 hours · custom schedule</span>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-tag">Texture care</div>
+            <div class="service-title">Silk press & treatments</div>
+            <p class="service-desc">
+              Steam, trims and bond-building masks that revive curl pattern
+              while giving you a temporary smooth finish.
+            </p>
+            <div class="service-meta">
+              <span class="service-price">From $110</span>
+              <span>1.5–3 hours</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section id="looks" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">SIGNATURE LOOKS</div>
+            <h2 class="section-title">A few of our favourite sets</h2>
+          </div>
+          <p class="section-sub">
+            Every style below was customised for length, color and scalp
+            sensitivity. We never copy-and-paste a look.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="https://images.pexels.com/photos/3738349/pexels-photo-3738349.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" />
+            <figcaption class="gallery-label">Hip-length knotless braids · cinnamon & honey</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.pexels.com/photos/3739656/pexels-photo-3739656.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" />
+            <figcaption class="gallery-label">Loc retwist & style · protective updo</figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="https://images.pexels.com/photos/3739657/pexels-photo-3739657.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="" />
+            <figcaption class="gallery-label">Silk press with micro trim · heat-safe finish</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section id="pricing" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">PRICING</div>
+            <h2 class="section-title">Transparent ranges, no surprise add-ons</h2>
+          </div>
+          <p class="section-sub">
+            Final price depends on length, density and chosen extras. You’ll
+            always know the range before we start.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-badge">Refresh</div>
+            <div class="price-name">Maintenance visit</div>
+            <div class="price-value">$95–$160</div>
+            <div class="price-note">Ideal for 4–6 week touch-ups.</div>
+            <ul class="price-list">
+              <li><span>✓</span> Braids or locs perimeter refresh</li>
+              <li><span>✓</span> Detox shampoo & scalp care</li>
+              <li><span>✓</span> Simple styling or wrap</li>
+            </ul>
+            <div class="price-cta">
+              <button>Book refresh slot</button>
+            </div>
+          </article>
+
+          <article class="price-card price-card--accent">
+            <div class="price-badge">Most booked</div>
+            <div class="price-name">Full protective set</div>
+            <div class="price-value">$220–$420</div>
+            <div class="price-note">Knotless, box braids or starter locs.</div>
+            <ul class="price-list">
+              <li><span>✓</span> Detailed consultation & plan</li>
+              <li><span>✓</span> Custom length, density & parting</li>
+              <li><span>✓</span> Aftercare guide + product list</li>
+            </ul>
+            <div class="price-cta">
+              <button>Reserve full set</button>
+            </div>
+          </article>
+
+          <article class="price-card">
+            <div class="price-badge">Signature</div>
+            <div class="price-name">Color & silk press</div>
+            <div class="price-value">$180–$360</div>
+            <div class="price-note">For clients ready for a fresh finish.</div>
+            <ul class="price-list">
+              <li><span>✓</span> Bond-building color formula</li>
+              <li><span>✓</span> Precision trim & shape</li>
+              <li><span>✓</span> Option to add curls or waves</li>
+            </ul>
+            <div class="price-cta">
+              <button>Plan color session</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="reviews" class="section">
+        <div class="section-header">
+          <div>
+            <div class="section-eyebrow">REVIEWS</div>
+            <h2 class="section-title">Clients who keep coming back</h2>
+          </div>
+          <p class="section-sub">
+            Most of our guests found us through recommendations. Here’s what
+            they share after a few visits.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="quote-card">
+            <p class="quote-text">
+              “I used to dread braid appointments because of the tension. Here,
+              I can actually nap during the service. My styles last longer and
+              my edges are still intact.”
+            </p>
+            <div class="quote-author">Mara K.</div>
+            <div class="quote-role">Client · knotless braids & treatments</div>
+            <div class="rating-row">
+              <span class="rating-stars">★★★★★</span>
+              <span>3 years of visits</span>
+            </div>
+          </article>
+          <div class="mini-quotes">
+            <div class="mini-quote">
+              “The aftercare instructions are life-saving. I finally know how to
+              wrap my hair at night without ruining the style.”
+            </div>
+            <div class="mini-quote">
+              “They actually looked at my scalp before starting. No random
+              product piles, just what my hair needed.”
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div>
+          <h3>Ready to plan your next appointment?</h3>
+          <p>
+            Send us a short message with your hair goals, a few photos and your
+            ideal date. We’ll reply with available slots and price range within
+            one business day.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <button class="cta-btn">Request booking</button>
+          <button class="cta-btn-outline">Ask a quick question</button>
+        </div>
+      </section>
+
+      <footer>
+        <div>© 2025 Glow Atelier Studio. All rights reserved.</div>
+        <div>Located near City Centre · Street name 12 · @glowatelier</div>
+      </footer>
+    </div>
+</body>
+</html>
